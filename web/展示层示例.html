@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转债雷达 · 展示层示例</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; background: #f5f6f8; color: #1f2329; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: #6b7280; margin: 0 0 20px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #f0f1f3; }
+  th { background: #fafbfc; color: #4b5563; font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.code { color: #6b7280; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .tag-red { background: #fff1f0; color: #d4380d; }
+  .tag-amber { background: #fff7e6; color: #d46b08; }
+  .tag-green { background: #f6ffed; color: #389e0d; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>转债雷达 · 展示层示例</h1>
+  <p class="sub">本文件演示风险看板的「表格渲染 + 状态标识」参考实现（静态示例数据，非实时行情）。在线工具见 <a href="https://cn-radar.com">cn-radar.com</a>。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>代码</th><th>转债名称</th><th>正股</th><th>强赎状态</th>
+        <th>现价</th><th>转股溢价率</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="code">113XXX</td><td>示例转债 A</td><td>示例正股 A</td>
+        <td><span class="tag tag-red">已触发</span></td><td>128.50</td><td>3.2%</td>
+      </tr>
+      <tr>
+        <td class="code">123XXX</td><td>示例转债 B</td><td>示例正股 B</td>
+        <td><span class="tag tag-amber">临近</span></td><td>112.30</td><td>12.8%</td>
+      </tr>
+      <tr>
+        <td class="code">127XXX</td><td>示例转债 C</td><td>示例正股 C</td>
+        <td><span class="tag tag-green">安全</span></td><td>105.10</td><td>25.4%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="sub" style="margin-top:16px;">状态标识规则：<span class="tag tag-red">已触发</span>（含已公告强赎）、<span class="tag tag-amber">临近</span>、<span class="tag tag-green">安全</span>。仅作数据分析参考，不构成投资建议。</p>
+</div>
+</body>
+</html>
